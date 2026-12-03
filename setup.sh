@@ -9,6 +9,7 @@ command -v python3 >/dev/null || { echo "GAGAL: python3 tidak ditemukan."; exit 
 python3 -c 'import sys; sys.exit(0 if sys.version_info >= (3,10) else 1)' || { echo "GAGAL: dibutuhkan Python 3.10 atau lebih baru."; exit 1; }
 echo "[2/5] Menyiapkan virtual environment..."
 [ -d "$VENV_DIR" ] || python3 -m venv "$VENV_DIR"
+# shellcheck source=/dev/null
 source "$VENV_DIR/bin/activate"
 echo "[3/5] Memasang dependensi terkunci..."
 pip install --quiet --upgrade pip
